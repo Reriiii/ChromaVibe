@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")  // <-- Thêm lại dòng này
+}
+
+model User {
+  // ... (giữ nguyên các model bên dưới)
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String?
+  password  String
+  avatar    String?
+  createdAt DateTime  @default(now())
+  messages  Message[]
+}
+
+model Message {
+  // ... (giữ nguyên)
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  senderId  String
+  sender    User     @relation(fields: [senderId], references: [id])
+  sentimentLabel   String?
+  sentimentScore   Float?
+  sentimentColor   String?
+}
